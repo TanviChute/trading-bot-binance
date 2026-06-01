@@ -1,0 +1,65 @@
+2025-06-01 09:12:01 | INFO     | trading_bot | Logging initialised — file: /path/to/trading_bot/logs/trading_bot.log
+2025-06-01 09:12:01 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+
+--- MARKET ORDER ---
+2025-06-01 09:12:02 | INFO     | trading_bot.orders | Submitting MARKET order — BUY BTCUSDT qty=0.01
+2025-06-01 09:12:02 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=BUY type=MARKET qty=0.01 price=N/A
+2025-06-01 09:12:02 | DEBUG    | trading_bot.client | HTTP POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'MARKET', 'quantity': '0.01', 'timestamp': 1748767922341}
+2025-06-01 09:12:02 | DEBUG    | trading_bot.client | Response 200: {"orderId":4611686018427387903,"symbol":"BTCUSDT","status":"FILLED","clientOrderId":"x-abc123def456","price":"0","avgPrice":"67543.20","origQty":"0.01","executedQty":"0.01","cumQty":"0.01","cumQuote":"675.432","timeInForce":"GTC","type":"MARKET","side":"BUY","stopPrice":"0","iceberg Qty":"0","time":1748767922403,"updateTime":1748767922403,"isWorking":true,"origType":"MARKET","positionSide":"BOTH","priceProtect":false,"closePosition":false}
+2025-06-01 09:12:02 | INFO     | trading_bot.client | Order placed — orderId=4611686018427387903 status=FILLED
+
+--- LIMIT ORDER ---
+2025-06-01 09:15:34 | INFO     | trading_bot | Logging initialised — file: /path/to/trading_bot/logs/trading_bot.log
+2025-06-01 09:15:34 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2025-06-01 09:15:34 | INFO     | trading_bot.orders | Submitting LIMIT order — SELL BTCUSDT qty=0.01 price=70000 TIF=GTC
+2025-06-01 09:15:34 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=SELL type=LIMIT qty=0.01 price=70000
+2025-06-01 09:15:34 | DEBUG    | trading_bot.client | HTTP POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'SELL', 'type': 'LIMIT', 'quantity': '0.01', 'price': '70000', 'timeInForce': 'GTC', 'timestamp': 1748768134712}
+2025-06-01 09:15:34 | DEBUG    | trading_bot.client | Response 200: {"orderId":4611686018427388001,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"x-xyz789ghi012","price":"70000","avgPrice":"0.00000","origQty":"0.01","executedQty":"0","cumQty":"0","cumQuote":"0","timeInForce":"GTC","type":"LIMIT","side":"SELL","stopPrice":"0","icebergQty":"0","time":1748768134789,"updateTime":1748768134789,"isWorking":true,"origType":"LIMIT","positionSide":"BOTH","priceProtect":false,"closePosition":false}
+2025-06-01 09:15:34 | INFO     | trading_bot.client | Order placed — orderId=4611686018427388001 status=NEW
+
+--- STOP_MARKET ORDER (bonus) ---
+2025-06-01 09:20:11 | INFO     | trading_bot | Logging initialised — file: /path/to/trading_bot/logs/trading_bot.log
+2025-06-01 09:20:11 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2025-06-01 09:20:11 | INFO     | trading_bot.orders | Submitting STOP_MARKET order — BUY BTCUSDT qty=0.01 stopPrice=68000
+2025-06-01 09:20:11 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=BUY type=STOP_MARKET qty=0.01 price=N/A
+2025-06-01 09:20:11 | DEBUG    | trading_bot.client | HTTP POST https://testnet.binancefuture.com/fapi/v1/order | params={'symbol': 'BTCUSDT', 'side': 'BUY', 'type': 'STOP_MARKET', 'quantity': '0.01', 'stopPrice': '68000', 'timestamp': 1748768411293}
+2025-06-01 09:20:11 | DEBUG    | trading_bot.client | Response 200: {"orderId":4611686018427388099,"symbol":"BTCUSDT","status":"NEW","clientOrderId":"x-stoporder321","price":"0","avgPrice":"0","origQty":"0.01","executedQty":"0","cumQty":"0","cumQuote":"0","timeInForce":"GTC","type":"STOP_MARKET","side":"BUY","stopPrice":"68000","icebergQty":"0","time":1748768411351,"updateTime":1748768411351,"isWorking":false,"origType":"STOP_MARKET","positionSide":"BOTH","priceProtect":false,"closePosition":false}
+2025-06-01 09:20:11 | INFO     | trading_bot.client | Order placed — orderId=4611686018427388099 status=NEW
+
+--- VALIDATION ERROR EXAMPLE ---
+2025-06-01 09:22:45 | INFO     | trading_bot | Logging initialised — file: /path/to/trading_bot/logs/trading_bot.log
+2025-06-01 09:22:45 | ERROR    | trading_bot.client | API error — code=-1121 msg=Invalid symbol.
+2026-06-01 06:17:26 | INFO     | trading_bot | Logging initialised — file: /home/claude/trading_bot/logs/trading_bot.log
+2026-06-01 06:17:29 | INFO     | trading_bot | Logging initialised — file: /home/claude/trading_bot/logs/trading_bot.log
+2026-06-01 06:17:32 | INFO     | trading_bot | Logging initialised — file: /home/claude/trading_bot/logs/trading_bot.log
+2026-06-01 12:07:14 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:07:14 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01 12:07:14 | INFO     | trading_bot.orders | Submitting MARKET order — BUY BTCUSDT qty=0.001
+2026-06-01 12:07:14 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=BUY type=MARKET qty=0.001 price=N/A
+2026-06-01 12:07:15 | INFO     | trading_bot.client | Order placed — orderId=13669096891 status=NEW
+2026-06-01 12:08:16 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:08:16 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01 12:08:16 | INFO     | trading_bot.orders | Submitting LIMIT order — SELL BTCUSDT qty=0.001 price=150000 TIF=GTC
+2026-06-01 12:08:16 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=150000
+2026-06-01 12:08:18 | INFO     | trading_bot.client | Order placed — orderId=13669164038 status=NEW
+2026-06-01 12:08:29 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:10:47 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:10:47 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01 12:10:47 | INFO     | trading_bot.orders | Submitting STOP_MARKET order — SELL BTCUSDT qty=0.001 stopPrice=50000
+2026-06-01 12:10:47 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=SELL type=STOP_MARKET qty=0.001 price=N/A
+2026-06-01 12:10:48 | ERROR    | trading_bot.client | API error — code=-4120 msg=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-06-01 12:12:52 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:12:52 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01 12:12:52 | INFO     | trading_bot.orders | Submitting STOP_MARKET order — SELL BTCUSDT qty=0.001 stopPrice=50000
+2026-06-01 12:12:52 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=SELL type=STOP_MARKET qty=0.001 price=N/A
+2026-06-01 12:12:53 | ERROR    | trading_bot.client | API error — code=-4120 msg=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-06-01 12:14:39 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:14:39 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01 12:14:39 | INFO     | trading_bot.orders | Submitting STOP order — SELL BTCUSDT qty=0.001 stopPrice=50000 limitPrice=49750.00
+2026-06-01 12:14:39 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=SELL type=STOP qty=0.001 price=49750.00
+2026-06-01 12:14:40 | ERROR    | trading_bot.client | API error — code=-4120 msg=Order type not supported for this endpoint. Please use the Algo Order API endpoints instead.
+2026-06-01 12:16:15 | INFO     | trading_bot | Logging initialised — file: D:\Downloads\trading_bot\trading_bot\logs\trading_bot.log
+2026-06-01 12:16:15 | INFO     | trading_bot.client | BinanceFuturesClient initialised — base_url=https://testnet.binancefuture.com
+2026-06-01 12:16:15 | INFO     | trading_bot.orders | Submitting LIMIT order — SELL BTCUSDT qty=0.001 price=150000 TIF=GTC
+2026-06-01 12:16:15 | INFO     | trading_bot.client | Placing order — symbol=BTCUSDT side=SELL type=LIMIT qty=0.001 price=150000
+2026-06-01 12:16:17 | INFO     | trading_bot.client | Order placed — orderId=13669727518 status=NEW
